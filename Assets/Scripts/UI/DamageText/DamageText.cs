@@ -15,7 +15,6 @@ namespace RPG.UI
 
         public void SetDamage(float damage)
         {   
-            Debug.Log("Damage: " + damage);
             textField.text = String.Format("{0:0}", damage);
         }
     }

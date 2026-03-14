@@ -1,5 +1,6 @@
 using RPG.Attributes;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace RPG.Combat {
     public class Projectile : MonoBehaviour
@@ -10,6 +11,7 @@ namespace RPG.Combat {
         [SerializeField] float maxLifeTime = 10f;
         [SerializeField] float lifeAfterImpact = 0.2f;
         [SerializeField] GameObject[] destroyedOnImpact = null;
+        [SerializeField] UnityEvent onHit;
 
         float damage = 0f;
         float lifeTime = 0f;
@@ -49,6 +51,8 @@ namespace RPG.Combat {
             
             target.TakeDamage(instigator, damage);
             speed = 0;
+
+            onHit.Invoke();
             
             if (hitEffect != null) Instantiate(hitEffect, GetAimLocation(), transform.rotation);
 

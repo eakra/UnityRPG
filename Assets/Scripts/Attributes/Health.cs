@@ -11,6 +11,7 @@ namespace RPG.Attributes {
     public class Health : MonoBehaviour, IJsonSaveable
     {
         [SerializeField] UnityEvent<float> takeDamageEvent;
+        [SerializeField] UnityEvent onDie;
         
         LazyValue<float> currentHealth;
         LazyValue<float> maxHealth;
@@ -77,14 +78,13 @@ namespace RPG.Attributes {
             if (currentHealth.value == 0) {
                 AwardExperience(instigator);
                 Die();
-            } else {
-                takeDamageEvent.Invoke(damage);
-            }
+            } 
+            takeDamageEvent.Invoke(damage);            
         }
 
         public float GetPercentage()
         {
-            return currentHealth.value / maxHealth.value * 100;
+            return currentHealth.value / maxHealth.value;
         }
 
         public float GetCurrentHealth() 
@@ -105,6 +105,7 @@ namespace RPG.Attributes {
         }
 
         private void Die() {
+            onDie.Invoke();
             isDead = true;
             GetComponent<Animator>().SetTrigger("die");
             GetComponent<ActionScheduler>().CancelCurrentAction();

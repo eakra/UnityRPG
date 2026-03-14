@@ -17,30 +17,30 @@ namespace RPG.Combat
 
         [SerializeField] Transform rightHandTransform = null;
         [SerializeField] Transform leftHandTransform = null;
-        [SerializeField] Weapon defaultWeapon = null;
+        [SerializeField] WeaponConfig defaultWeapon = null;
         
         Health target;
         float timeSinceLastAttack = Mathf.Infinity;
         float attackSpeedFraction = 1f;
 
+        WeaponConfig currentWeaponConfig;
         LazyValue<Weapon> currentWeapon;
 
         private void Awake()
         {
+            currentWeaponConfig = defaultWeapon;
             currentWeapon = new LazyValue<Weapon>(SetupDefaultWeapon);
         }
 
         private Weapon SetupDefaultWeapon()
         {
-            AttachWeapon(defaultWeapon);
-            return defaultWeapon;
+            return AttachWeapon(defaultWeapon);
         }
 
         public void Start()
         {
-            currentWeapon.ForceInit();  
+            currentWeapon.ForceInit();
         }
-
 
 
         public void Update()
@@ -104,15 +104,15 @@ namespace RPG.Combat
             GetComponent<Animator>().SetTrigger("stopAttack");
         }
 
-        public void EquipWeapon(Weapon weapon)
+        public void EquipWeapon(WeaponConfig weapon)
         {
-            currentWeapon.value = weapon;
-            AttachWeapon(weapon);
+            currentWeaponConfig = weapon;
+            currentWeapon.value = AttachWeapon(weapon);
         }
 
-        private void AttachWeapon(Weapon weapon)
+        private Weapon AttachWeapon(WeaponConfig weapon)
         {
-            weapon.Spawn(rightHandTransform, leftHandTransform, GetComponent<Animator>());
+            return weapon.Spawn(rightHandTransform, leftHandTransform, GetComponent<Animator>());
         }
 
         //Animation Event
@@ -120,11 +120,16 @@ namespace RPG.Combat
         {
             if (target == null) return;
 
+            if (currentWeapon.value != null)
+            {
+                currentWeapon.value.OnHit();
+            }
+
             float calculatedDamage = GetComponent<BaseStats>().GetStat(Stat.Damage);
 
-            if (currentWeapon.value.HasProjectile())
+            if (currentWeaponConfig.HasProjectile())
             {
-                currentWeapon.value.LaunchProjectile(rightHandTransform, leftHandTransform, target, gameObject, calculatedDamage);
+                currentWeaponConfig.LaunchProjectile(rightHandTransform, leftHandTransform, target, gameObject, calculatedDamage);
             } else {
                 target.TakeDamage(gameObject, calculatedDamage);
             }
@@ -138,7 +143,7 @@ namespace RPG.Combat
 
         public bool IsWithinRange()
         {
-            return Vector3.Distance(transform.position, target.transform.position) <= currentWeapon.value.GetRange();
+            return Vector3.Distance(transform.position, target.transform.position) <= currentWeaponConfig.GetRange();
         }
 
         public bool CanAttack(GameObject combatTarget)
@@ -157,7 +162,7 @@ namespace RPG.Combat
         {
             if (stat == Stat.Damage)
             {
-                yield return currentWeapon.value.GetDamage();
+                yield return currentWeaponConfig.GetDamage();
             }
              
         }
@@ -166,7 +171,7 @@ namespace RPG.Combat
         {
             if (stat == Stat.Damage)
             {
-                yield return currentWeapon.value.GetPercentage();
+                yield return currentWeaponConfig.GetPercentage();
             }
         }
     }

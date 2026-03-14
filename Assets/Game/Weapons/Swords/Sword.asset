@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: 
   animatorOverride: {fileID: 22100000, guid: 9ed826e483b48d147bd2ddee4b18c04f, type: 2}
-  equippedPrefab: {fileID: 7746753146006174947, guid: 5201d4e277a91e44c98efd28aa2199bd, type: 3}
+  equippedPrefab: {fileID: 4074539791732278008, guid: 5201d4e277a91e44c98efd28aa2199bd, type: 3}
   weaponRange: 2
   weaponDamage: 10
+  weaponPercentage: 10
+  isRightHanded: 1
+  projectile: {fileID: 0}

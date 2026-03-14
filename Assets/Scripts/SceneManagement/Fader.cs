@@ -1,3 +1,4 @@
+// Purpose: This script is used to fade the screen in and out when transitioning between scenes. It is attached to the Fader GameObject in the PersistentObjects scene.
 using System.Collections;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ namespace RPG.SceneManagement
     {
 
         private CanvasGroup canvasGroup;
+        private Coroutine currentActiveFade = null;
 
         private void Awake()
         {
@@ -25,23 +27,31 @@ namespace RPG.SceneManagement
 
         public IEnumerator FadeOut(float time)
         {
-            CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
-            while (canvasGroup.alpha < 1)
-            {
-                canvasGroup.alpha += Time.deltaTime / time;
-                yield return null;
-            }
+            return Fade(1, time);
         }
 
         public IEnumerator FadeIn(float time)
         {
-            CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
-            while (canvasGroup.alpha > 0)
+            return Fade(0, time);
+        }
+
+        public IEnumerator Fade(float target, float time)
+        {
+            if (currentActiveFade != null)
             {
-                canvasGroup.alpha -= Time.deltaTime / time;
+                StopCoroutine(currentActiveFade);
+            }
+            currentActiveFade = StartCoroutine(FadeRoutine(target, time));
+            yield return currentActiveFade;
+        }
+
+        private IEnumerator FadeRoutine(float target, float time) 
+        {
+            while (!Mathf.Approximately(canvasGroup.alpha, target ))
+            {
+                canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, target, Time.deltaTime / time);
                 yield return null;
             }
-
         }
 
     }

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Fireball
   m_EditorClassIdentifier: 
   animatorOverride: {fileID: 22100000, guid: 94f7a0d100ac538468ae431ecb980087, type: 2}
-  equippedPrefab: {fileID: 8839153958629139932, guid: c43822b846e66f94fb32ff4becbcbcd8, type: 3}
+  equippedPrefab: {fileID: 3576923574159600633, guid: c43822b846e66f94fb32ff4becbcbcd8, type: 3}
   weaponRange: 20
   weaponDamage: 5
+  weaponPercentage: 10
   isRightHanded: 0
   projectile: {fileID: 1948255216960762438, guid: 7470d7d96fd80ff4d816bca89236c96b, type: 3}

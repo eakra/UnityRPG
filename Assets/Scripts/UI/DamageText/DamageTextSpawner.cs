@@ -9,7 +9,6 @@ namespace RPG.UI
         
         public void Spawn(float damage)
         {
-            Debug.Log("Damage from DamageSpawner.Spawn: " + damage);
             DamageText damageTextInstance = Instantiate<DamageText>(damageTextPrefab, transform);
             damageTextInstance.SetDamage(damage);
         }
